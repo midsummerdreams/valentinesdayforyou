@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para: Maricita, mi amor ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #0d0d1a, #1a1a2e);
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    color: black;
+    position: relative;
+}
+
+/* ESTRELLAS */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* CONTENEDOR */
+.container {
+    position: relative;
+    z-index: 10;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.95);
+    width: 70%;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.6);
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#mensaje {
+    font-size: 20px;
+    white-space: pre-line;
+}
+
+button {
+    margin: 15px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    background: #2b0d24;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4a183e;
+    transform: scale(1.05);
+}
+
+#final {
+    display: none;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+/* FONDO EFECTOS */
+.background-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Corazones */
+.falling-heart {
+    position: absolute;
+    top: -20px;
+    font-size: 18px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Burbujas */
+.bubble {
+    position: absolute;
+    bottom: -20px;
+    font-size: 14px;
+    animation: rise linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes rise {
+    to { transform: translateY(-110vh); }
+}
+
+/* Animalitos */
+.sea {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    font-size: 30px;
+    animation: float 4s ease-in-out infinite;
+    z-index: 5;
+}
+
+.sea2 {
+    position: fixed;
+    bottom: 15px;
+    left: 70px;
+    font-size: 30px;
+    animation: float 5s ease-in-out infinite;
+    z-index: 5;
+}
+
+.sea3 {
+    position: fixed;
+    bottom: 15px;
+    right: 40px;
+    font-size: 28px;
+    animation: float 6s ease-in-out infinite;
+    z-index: 5;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-effects" id="effects"></div>
+
+<div class="container">
+    <h1>Feliz San Valentín, mi amor ❤️</h1>
+
+    <div id="mensaje"></div>
+    <p id="contador"></p>
+
+    <button onclick="mostrarFinal()">Lee lo que dice mi corazón 💌</button>
+    <button onclick="irPlaylist()">Escucha... 🌊</button>
+
+    <div id="final">
+        Mi pucho, eres mi persona favorita, la felicidad de mis días y mi amor hermoso.
+        Desde el primer día todo es más bonito contigo.
+        Todo lo lindo existe por y para ti. Las flores te miran felices porque eres el sol. Las estrellas viajan para verte y admirarte porque eres la luna. El cielo se sostiene para acompañarte a diario. El mar intenta alcanzar tu belleza con sus olas, y se arrastra en la arena buscando tus pasos. Las mariposas mueven sus alas deseando alcanzarte y posarse en tu piel canela.
+        Te amo infinitamente. Amo tener una familia contigo, y ver tus ojitos lindos todos los días. 
+    </div>
+</div>
+
+<div class="sea">🐬</div>
+<div class="sea2">🪼</div>
+<div class="sea3">🐠🐚</div>
+
+<audio id="bgMusic" loop>
+    <source src="home.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const fechaInicio = new Date("2022-06-07");
+
+const texto = `Amor...
+
+Tu existencia alegra mi alma y tu amor es mi refugio.
+
+Eres la persona más hermosa en todos los sentidos. Me siento muy orgullosa de ti y deseo que siempre tengas cosas buenas en la vida. Amor, eres luz, eres amor, eres muy capaz. Eres tú, y eso es más que suficiente.
+
+Te elijo hoy y siempre, y te amo completamente.
+De:  Andre`;
+
+let i = 0;
+
+function escribir() {
+    if (i < texto.length) {
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 40);
+    }
+}
+escribir();
+
+function actualizarContador() {
+    const hoy = new Date();
+    const diferencia = hoy - fechaInicio;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    document.getElementById("contador").innerHTML =
+        `Llevamos ${dias} días juntas!!!`;
+}
+actualizarContador();
+
+function mostrarFinal() {
+    document.getElementById("final").style.display = "block";
+}
+
+function irPlaylist() {
+    window.open("https://open.spotify.com/playlist/6sMBbnOJonmrmUuseMOTe9?si=c41af2a80f214dd4");
+}
+
+/* REPRODUCCIÓN AUTOMÁTICA REAL */
+window.addEventListener("load", function() {
+    const audio = document.getElementById("bgMusic");
+    audio.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            audio.play();
+        }, { once: true });
+    });
+});
+
+/* EFECTOS */
+const effects = document.getElementById("effects");
+
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "falling-heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    effects.appendChild(heart);
+}
+
+for (let i = 0; i < 20; i++) {
+    let bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = "○";
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.animationDuration = (5 + Math.random() * 6) + "s";
+    effects.appendChild(bubble);
+}
+</script>
+
+</body>
+</html>
